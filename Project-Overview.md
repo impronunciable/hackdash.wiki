@@ -1,9 +1,9 @@
-Stable branch `platform`  
-Development branch `platform-dev`
+Stable branch `master`  
+Development branch `develop`
 
 ExpressJS WebApplication with [RESTfull API](https://github.com/danzajdband/hackdash/wiki/RESTfull-API) and MongoDB (with Mongoose)  
 Client: Backbone application under CommonJS Standards and JSHint. Views with Backbone.Marionette and Handlebars.  
-Client compilation with GruntJS [Config and run](https://github.com/danzajdband/hackdash/tree/platform/client)
+Client compilation with GruntJS [Config and run](https://github.com/danzajdband/hackdash/tree/master/client)
 
 ###Where is the code?
 
@@ -16,5 +16,8 @@ Client compilation with GruntJS [Config and run](https://github.com/danzajdband/
   * `/app` Backbone application
   * `/vendor` Vendor scripts and styles
   * `/dist` Files compiled by Grunt (`vendor.css`, `vendor.js`, `hackdashApp.js`)
+* `prerender` Client Fetcher of pages for SEO
+* `sitemap` Sitemap.xml generator for SEO
+* `metrics` Builds a JSON file with Database metrics
 
 [Restfull API documentation](https://github.com/danzajdband/hackdash/wiki/RESTfull-API)
