@@ -1,0 +1,84 @@
+
+Current URLs of Hackdash for browsers (not Rest API).  
+Entire list works under HTTP method: `GET`
+
+URLs as ~~/example~~ will keep working but under a 301 Redirect (Moved Permanently).  
+
+### Home
+`/` _( i.e. hackdash.org/ )_
+
+### Projects
+
+* All  
+`/projects`
+
+* Search  
+`/projects?q=query`
+
+* Search (inside a Dashboard)  
+`SEE Dashboards : Searching Projects`  
+~~[dashboard].[domain]/projects?q=query~~  
+Same as ~~[dashboard].[domain]/?q=query~~
+
+* Create  
+**`NEW`** **`/projects/create`** (THROWS ERROR)  
+~~[dashboard].[domain]/projects/create~~  
+
+* One  
+`/projects/:pid`  
+~~[dashboard].[domain]/projects/:pid~~  
+~~/p/:pid~~   
+~~[dashboard].[domain]/p/:pid~~
+
+* Edit  
+**`NEW`** **`/projects/:pid/edit`** -> GOES to ROOT  
+~~[dashboard].[domain]/projects/:pid/edit~~  
+
+### Dashboards
+
+* All  
+`/dashboards`
+
+* Search  
+`/dashboards?q=query`
+
+* One  
+~~[dashboard].[domain]/~~  
+`/dashboards/[dashboard]`  
+
+* Searching Projects  
+**`NEW`** **`/dashboards/[dashboard]?q=query`** (THROWS ERROR)  
+~~[dashboard].[domain]/?q=query~~  
+
+* Live  
+**`NEW`** **`/dashboards/[dashboard]/live`**  
+~~[dashboard].[domain]/live~~
+
+### Collections
+
+* All  
+`/collections`
+
+* Search  
+`/collections?q=query`
+
+* Create  
+`/dashboards` (check this one)
+
+* One  
+`/collections/:cid`
+
+### Users
+
+* Me  
+`/users/profile`
+
+* One  
+`/users/:uid`
+
+### TODO
+Colloquial URLs like:  
+* [domain]/collections/[collection-name]
+* [domain]/[dashboard]/[project-name]
+* [domain]/users/[user-name]
+
