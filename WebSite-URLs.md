@@ -21,7 +21,7 @@ URLs as ~~/example~~ will keep working but under a 301 Redirect (Moved Permanent
 Same as ~~[dashboard].[domain]/?q=query~~
 
 * Create  
-**`NEW`** **`/projects/create`** (THROWS ERROR)  
+**`NEW`** **`/dashboards/[dashboard]/create`**  
 ~~[dashboard].[domain]/projects/create~~  
 
 * One  
@@ -63,7 +63,7 @@ Same as ~~[dashboard].[domain]/?q=query~~
 `/collections?q=query`
 
 * Create  
-`/dashboards` (check this one)
+`/dashboards` (this one should be: `/collections/create`)
 
 * One  
 `/collections/:cid`
@@ -77,8 +77,11 @@ Same as ~~[dashboard].[domain]/?q=query~~
 `/users/:uid`
 
 ### TODO
-Colloquial URLs like:  
-* [domain]/collections/[collection-name]
-* [domain]/[dashboard]/[project-name]
-* [domain]/users/[user-name]
-
+* Colloquial URLs like:  
+  * [domain]/collections/[collection-name]
+  * [domain]/[dashboard]/[project-name]
+  * [domain]/users/[user-name]
+* Embeds URLs
+  * [domain]/collections/:cid/embed
+  * [domain]/dashboards/[dashboard]/embed
+  * [domain]/projects/:pid/embed
