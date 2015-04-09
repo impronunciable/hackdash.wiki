@@ -1,4 +1,5 @@
-Stable branch `master`  
+Stable branch / Production `master`  
+Stage branch `stage`  
 Development branch `develop`
 
 ExpressJS WebApplication with [RESTfull API](https://github.com/danzajdband/hackdash/wiki/RESTfull-API) and MongoDB (with Mongoose)  
