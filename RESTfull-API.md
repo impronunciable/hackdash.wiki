@@ -8,6 +8,8 @@
   , "link": String
   , "open": Boolean
   , "showcase": [String] //User ids
+  , "covers": [String] //contained projects cover list
+  , "projectsCount": Number
   , "created_at": Date
 }
 ```
@@ -65,14 +67,15 @@ A User Model plus following info:
 ```
 
 ##Resources
+
 ###Dashboards
 
 * Get a dashboard by subdomain    
-  `GET` `/api/v2/` **must call with subdomain**   
+  `GET` `/api/v2/dashboards/:dashboard-subdomain`  
   Response: `Dashboard Model`    
 
 * Update a dashboard by subdomain   
-  `PUT` `/api/v2/` **must call with subdomain**   
+  `PUT` `/api/v2/dashboards/:dashboard-subdomain`  
   RequestBody: `Dashboard Model`  
   Response: `Empty`    
 
@@ -85,6 +88,10 @@ A User Model plus following info:
   `GET` `/api/v2/dashboards?q=[keywords]`   
   Response: `Array: Dashboard Model`   
 
+* Get a dashboard CSV export    
+  `GET` `/api/v2/dashboards/:dashboard-subdomain/csv`  
+  Response: `CSV file`  
+
 ###Projects
 
 * Search projects by title, description and tags   
@@ -92,7 +99,7 @@ A User Model plus following info:
   Response: `Array: Project Model`   
 
 * Create a project into a dashboard    
-  `POST` `/api/v2/projects` **must call with subdomain**    
+  `POST` `/api/v2/projects`    
   RequestBody: `Project Model`   
   Response: `Project Model`    
 
@@ -124,9 +131,17 @@ A User Model plus following info:
 
 ###Users
 
+* Search users by name and username   
+  `GET` `/api/v2/users?q=[keywords]`   
+  Response: `Array: User Model`  
+
 * Get Dashboard Administrators   
-  `GET` `/api/v2/users/admins` **must call with subdomain**   
+  `GET` `/api/v2/:dash-domain/admins`  
   Response: `Array: User Model`   
+
+* Add Dashboard Administrator   
+  `POST` `/api/v2/:dash-domain/admins/:user-id`  
+  Response: `User Model`  
 
 * Get a user    
   `GET` `/api/v2/users/:id`  
@@ -135,6 +150,10 @@ A User Model plus following info:
 * Get a profile    
   `GET` `/api/v2/profiles/:userId`  
   Response: `Profile Model`    
+
+* Get site Team  
+  `GET` `/api/v2/users/team`  
+  Response: `Profile Model`  
 
 * Update a user   
   `PUT` `/api/v2/profiles/:id`   
