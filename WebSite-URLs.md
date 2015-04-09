@@ -4,8 +4,17 @@ Entire list works under HTTP method: `GET`
 
 URLs as ~~/example~~ will keep working but under a 301 Redirect (Moved Permanently).  
 
+**dashboards subdomains have been removed and will redirect to `/dashboards/:dashboard-subdomain`**
+
 ### Home
 `/` _( i.e. hackdash.org/ )_
+
+Home Search for an entity type (tabs):  
+`/dashboards`  
+`/projects`  
+`/users`  
+`/collections`  
+Appending `?q=[keywords]`
 
 ### Projects
 
@@ -31,7 +40,7 @@ Same as ~~[dashboard].[domain]/?q=query~~
 ~~[dashboard].[domain]/p/:pid~~
 
 * Edit  
-**`NEW`** **`/projects/:pid/edit`** -> GOES to ROOT  
+**`NEW`** **`/projects/:pid/edit`**
 ~~[dashboard].[domain]/projects/:pid/edit~~  
 
 ### Dashboards
@@ -47,11 +56,11 @@ Same as ~~[dashboard].[domain]/?q=query~~
 `/dashboards/[dashboard]`  
 
 * Searching Projects  
-**`NEW`** **`/dashboards/[dashboard]?q=query`** (THROWS ERROR)  
+**`NEW`** **`/dashboards/[dashboard]?q=query`**  
 ~~[dashboard].[domain]/?q=query~~  
 
 * Live  
-**`NEW`** **`/dashboards/[dashboard]/live`**  
+Removed - will be replaced by Feeds  
 ~~[dashboard].[domain]/live~~
 
 ### Collections
@@ -63,12 +72,19 @@ Same as ~~[dashboard].[domain]/?q=query~~
 `/collections?q=query`
 
 * Create  
-`/dashboards` (this one should be: `/collections/create`)
+Inactive  
+~~`/dashboards` (this one should be: `/collections/create`)~~
 
 * One  
 `/collections/:cid`
 
 ### Users
+
+* All  
+`/users`
+
+* Search  
+`/users?q=query`
 
 * Me  
 `/users/profile`
