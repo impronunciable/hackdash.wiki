@@ -1,4 +1,4 @@
-## Welcome to Hackdash Wiki
+## Welcome to HackDash Wiki
 
 ### Getting started for dev
 
