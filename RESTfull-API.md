@@ -2,27 +2,28 @@
 ###Dashboard
 ```javascript
 {
-    "domain": String
+    "_id": String
+  , "domain": String
   , "title": String
   , "description": String
   , "link": String
   , "open": Boolean
-  , "showcase": [String] //User ids
+  , "showcase": [String] //Project ids in the order for showcase
   , "covers": [String] //contained projects cover list
   , "projectsCount": Number
   , "created_at": Date
+  , "owner": User // Creator of this dashboard
 }
 ```
 ###User
 ```javascript
 {
-    "provider": String
-  , "provider_id": Number
+    "_id": String
+  , "provider": String
   , "username": String
   , "name": String
-  , "email": String
   , "picture": String
-  , "admin_in": [String] //subdomains
+  , "admin_in": [String] //dashboard domains where the user is admin or owner
   , "bio": String
   , "created_at": Date
 }
@@ -41,7 +42,8 @@ A User Model plus following info:
 ###Project
 ```javascript
 {
-    "title": String
+    "_id": String
+  , "title": String
   , "domain": String
   , "description": String
   , "leader": User
@@ -58,7 +60,8 @@ A User Model plus following info:
 ###Collection
 ```javascript
 {
-    "owner": User
+    "_id": String
+  , "owner": User
   , "title": String
   , "description": String
   , "dashboards": [Dashboard]
@@ -68,9 +71,22 @@ A User Model plus following info:
 
 ##Resources
 
+### Cross-origin resource sharing (CORS)
+
+* `GET` `/api/v2/dashboards`  
+* `GET` `/api/v2/dashboards/:domain`  
+* `GET` `/api/v2/projects`  
+* `GET` `/api/v2/projects/:project_id`  
+* `GET` `/api/v2/users`  
+* `GET` `/api/v2/users/:user_id`  
+* `GET` `/api/v2/profiles/:user_id`  
+* `GET` `/api/v2/:dashboard_domain/admins`  
+* `GET` `/api/v2/collections`  
+* `GET` `/api/v2/collections/:collection_id`  
+
 ###Dashboards
 
-* Get a dashboard by subdomain    
+* Get a dashboard by subdomain **`CORS`**   
   `GET` `/api/v2/dashboards/:dashboard-subdomain`  
   Response: `Dashboard Model`    
 
@@ -84,7 +100,7 @@ A User Model plus following info:
   RequestBody: `Dashboard Model`   
   Response: `Dashboard Model`    
 
-* Search dashboards by subdomain, title and description   
+* Search dashboards by subdomain, title and description **`CORS`**   
   `GET` `/api/v2/dashboards?q=[keywords]`   
   Response: `Array: Dashboard Model`   
 
@@ -94,7 +110,7 @@ A User Model plus following info:
 
 ###Projects
 
-* Search projects by title, description and tags   
+* Search projects by title, description and tags **`CORS`**   
   `GET` `/api/v2/projects?q=[keywords]`   
   Response: `Array: Project Model`   
 
@@ -103,7 +119,7 @@ A User Model plus following info:
   RequestBody: `Project Model`   
   Response: `Project Model`    
 
-* Get a project    
+* Get a project **`CORS`**    
   `GET` `/api/v2/projects/:id`  
   Response: `Project Model`    
 
@@ -131,11 +147,11 @@ A User Model plus following info:
 
 ###Users
 
-* Search users by name and username   
+* Search users by name and username **`CORS`**   
   `GET` `/api/v2/users?q=[keywords]`   
   Response: `Array: User Model`  
 
-* Get Dashboard Administrators   
+* Get Dashboard Administrators **`CORS`**  
   `GET` `/api/v2/:dash-domain/admins`  
   Response: `Array: User Model`   
 
@@ -143,11 +159,11 @@ A User Model plus following info:
   `POST` `/api/v2/:dash-domain/admins/:user-id`  
   Response: `User Model`  
 
-* Get a user    
+* Get a user **`CORS`**    
   `GET` `/api/v2/users/:id`  
   Response: `User Model`    
 
-* Get a profile    
+* Get a profile **`CORS`**    
   `GET` `/api/v2/profiles/:userId`  
   Response: `Profile Model`    
 
@@ -162,7 +178,7 @@ A User Model plus following info:
 
 ###Collections
 
-* Search collections by title and description   
+* Search collections by title and description **`CORS`**   
   `GET` `/api/v2/collections?q=[keywords]`   
   Response: `Array: Collection Model`   
 
@@ -171,7 +187,7 @@ A User Model plus following info:
   RequestBody: `Collection Model`   
   Response: `Collection Model`    
 
-* Get a collection    
+* Get a collection **`CORS`**   
   `GET` `/api/v2/collections/:id`  
   Response: `Collection Model`    
 
@@ -194,6 +210,5 @@ A User Model plus following info:
   `DELETE` `/api/v2/collections/:cid/dashboards/:did`  
   RequestBody: `Empty`     
   Response: `Empty` 
-
 
 
