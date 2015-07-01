@@ -81,6 +81,7 @@ A User Model plus following info:
 * `GET` `/api/v2/users/:user_id`  
 * `GET` `/api/v2/profiles/:user_id`  
 * `GET` `/api/v2/:dashboard_domain/admins`  
+* `GET` `/api/v2/:dashboard_domain/projects`  
 * `GET` `/api/v2/collections`  
 * `GET` `/api/v2/collections/:collection_id`  
 
