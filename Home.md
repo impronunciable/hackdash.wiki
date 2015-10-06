@@ -25,10 +25,10 @@ npm install
 
 ### Project configuration
 
-Copy the file called `config.json.sample` to `config.json` and
+Copy the file called `config/config.json.sample` to `config/config.json` and
 `keys.json.sample` to `keys.json`.
 
-Open your `config.json` file and set yur config settings.
+Open your `config/config.json` file and set yur config settings.
 
 The `keys.json` file allows different auth providers. You need to fill at least
 one of those to make your users LogIn. email + password login is not available at the moment.
