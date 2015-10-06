@@ -69,10 +69,10 @@ npm start
 ```
 
 ### Running Server Tests
-Copy your file called `config.json` to `config.test.json` and set the database name into another (so it wont destroy your local test data)
+Copy your file called `config/config.json` to `config/config.test.json` and set the database name into another (so it wont destroy your local test data)
 
 ```
-grunt test
+npm test
 ```
 
 ## Further reading
