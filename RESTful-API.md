@@ -1,5 +1,5 @@
-##Models
-###Dashboard
+## Models
+### Dashboard
 ```javascript
 {
     "_id": String
@@ -15,7 +15,7 @@
   , "owner": User // Creator of this dashboard
 }
 ```
-###User
+### User
 ```javascript
 {
     "_id": String
@@ -28,7 +28,7 @@
   , "created_at": Date
 }
 ```
-###Profile
+### Profile
 A User Model plus following info:
 ```javascript
 {
@@ -39,7 +39,7 @@ A User Model plus following info:
   , "likes": [Project]
 }
 ```
-###Project
+### Project
 ```javascript
 {
     "_id": String
@@ -57,7 +57,7 @@ A User Model plus following info:
   , "created_at": Date
 }
 ```
-###Collection
+### Collection
 ```javascript
 {
     "_id": String
@@ -69,7 +69,7 @@ A User Model plus following info:
 }
 ```
 
-##Resources
+## Resources
 
 ### Cross-origin resource sharing (CORS)
 
@@ -85,7 +85,7 @@ A User Model plus following info:
 * `GET` `/api/v2/collections`  
 * `GET` `/api/v2/collections/:collection_id`  
 
-###Dashboards
+### Dashboards
 
 * Get a dashboard by subdomain **`CORS`**   
   `GET` `/api/v2/dashboards/:dashboard-subdomain`  
@@ -109,7 +109,7 @@ A User Model plus following info:
   `GET` `/api/v2/dashboards/:dashboard-subdomain/csv`  
   Response: `CSV file`  
 
-###Projects
+### Projects
 
 * Search projects by title, description and tags **`CORS`**   
   `GET` `/api/v2/projects?q=[keywords]`   
@@ -146,7 +146,7 @@ A User Model plus following info:
 * Remove login user from contributor of a project   
   `DELETE` `/api/v2/projects/:pid/contributors`  
 
-###Users
+### Users
 
 * Search users by name and username **`CORS`**   
   `GET` `/api/v2/users?q=[keywords]`   
@@ -177,7 +177,7 @@ A User Model plus following info:
   RequestBody: `User Model`  
   Response: `Empty`    
 
-###Collections
+### Collections
 
 * Search collections by title and description **`CORS`**   
   `GET` `/api/v2/collections?q=[keywords]`   
