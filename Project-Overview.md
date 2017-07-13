@@ -6,7 +6,7 @@ ExpressJS WebApplication with [RESTfull API](https://github.com/danzajdband/hack
 Client: Backbone application under CommonJS Standards and JSHint. Views with Backbone.Marionette and Handlebars.  
 Client compilation with GruntJS [Config and run](https://github.com/danzajdband/hackdash/tree/master/client)
 
-###Where is the code?
+### Where is the code?
 
 * `/models` Mongoose models
 * `/routes` 
